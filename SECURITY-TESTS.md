@@ -1,0 +1,9 @@
+# Before publication: integration checks
+Use a fresh Supabase instance configured according to README.
+- Public signed-out visit: portfolio has actual seeded data; /admin shows sign-in; draft/archived entries absent even via REST API with the publishable key.
+- Owner. Sign in and add a draft with a title and thumbnail. Verify the title and thumbnail appear in My Work. Replace the thumbnail, remove it, then verify that the placeholder returns. Publish an entry and move it using drag and drop and the arrow buttons. Reload the studio and public portfolio to verify the saved order. Verify that the public carousel shows the published entry and that the Data API and public page omit its admin title and thumbnail. Hide and delete the entry.
+- Concurrent order edits. Open My Work in two admin tabs. Reorder in the first tab, then reorder from the stale list in the second. Verify the second tab reports the conflict, refreshes the list, and leaves the saved order intact.
+- Non-owner: create a temporary unlisted Auth user; attempt admin login, verify denied; using that user's access token with the Supabase client, verify writes to entries, settings, storage and membership fail and drafts are not readable. Remove test user.
+- Private metadata and Storage. Using the publishable key and again with a signed-in non-admin, verify that My Work titles and object paths cannot be read from `portfolio_work_metadata`, files in `portfolio-work-thumbnails` cannot be downloaded, and the work reorder RPC rejects the request.
+- Confirm public browser never contains service-role key or password; confirm authentication signup is disabled and the owner password is unique.
+- Confirm mobile swipe/arrow navigation works with multiple reels and Instagram's third-party embeds; test iOS and Android, and fallback links.
